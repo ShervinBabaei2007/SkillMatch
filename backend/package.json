@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "concurrently \"nodemon server.js\" \"nodemon mediaService.js\""
+    "dev": "concurrently \"nodemon server.js\" \"nodemon mediaService.js\"",
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "keywords": [],
   "author": "",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.7.0",
+    "mongodb-memory-server": "^10.4.3",
     "tsx": "^4.21.0"
   }
 }

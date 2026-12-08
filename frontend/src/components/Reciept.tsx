@@ -73,7 +73,7 @@ const Receipt: React.FC = () => {
     try {
       const token = localStorage.getItem('token');
       if (receiptData.workshopId) {
-        await fetch(
+        const res = await fetch(
           `${import.meta.env.VITE_API_URL}/api/workshops/${receiptData.workshopId}/attend`,
           {
             method: 'POST',
@@ -87,6 +87,12 @@ const Receipt: React.FC = () => {
             }),
           }
         );
+        // The server refuses a full workshop (409), a second sign-up and the host; show its reason and stay here.
+        if (!res.ok) {
+          const { error } = await res.json().catch(() => ({}));
+          toast.error(error ?? 'Failed to register attendance. Please try again.');
+          return;
+        }
       }
     } catch {
       console.error('Failed to register attendance');
